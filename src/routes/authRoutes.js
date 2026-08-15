@@ -1,0 +1,11 @@
+console.log("✅ authRoutes loaded");
+const express=require("express");
+const {getProfile,registerUser,getAllUser, loginUser}=require("../controllers/authController");
+const asyncHandler=require("../utils/asynchandler");
+const router = express.Router();
+const authMiddleware=require("../middleware/authMiddleware");
+router.post("/login",asyncHandler(loginUser));
+router.post("/register",asyncHandler(registerUser));
+router.get("/getAlluser",asyncHandler(getAllUser));
+router.get("/profile", authMiddleware, asyncHandler(getProfile));
+module.exports = router;
